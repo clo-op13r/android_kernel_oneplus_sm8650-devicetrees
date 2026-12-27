@@ -6,7 +6,7 @@
 &soc {
 	msm_mmrm_test: qcom,mmrm-test {
 		compatible = "qcom,msm-mmrm-test", "qcom,pineapple-mmrm-test";
-		status = "disable";
+		status = "disabled";
 
 		/* Clock info */
 		clock-names =

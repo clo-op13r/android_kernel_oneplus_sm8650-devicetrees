@@ -92,7 +92,7 @@
 		};
 		config {
 			pins = "gpio173";
-			dirve-strength = <6>;
+			drive-strength = <6>;
 			bias-disable;
 		};
 	};
@@ -103,7 +103,7 @@
 		};
 		config {
 			pins = "gpio178";
-			dirve-strength = <6>;
+			drive-strength = <6>;
 			bias-disable;
 		};
 	};
