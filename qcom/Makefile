@@ -8,6 +8,8 @@
 
 add-overlays = $(foreach o,$1,$(foreach b,$2,$(eval $(basename $b)-$(basename $o)-dtbs = $b $o) $(basename $b)-$(basename $o).dtb))
 
+ifneq ($(CONFIG_OPLUS_DEVICE_DTBS), y)
+
 # sun-dtb-y is list of DTBs to install when doing non-overlay build
 # sun-overlays-dtb-y is list of DTBs and DTBOs to install when doing overlay-supported build
 # see DTB_TYPES from scripts/Makefile.dtbinst and install_dtbs from build.config.msm.common
@@ -440,6 +442,9 @@ dtb-y += $(parrot_tuivm-dtb-y)
 endif
 endif
 
+endif
+
 always-y        := $(dtb-y)
 subdir-y        := $(dts-dirs)
+subdir-y        += audio bt camera data display dsp eSE eva graphics mm mmrm mm-sys nfc synx video wlan
 clean-files     := *.dtb *.dtbo

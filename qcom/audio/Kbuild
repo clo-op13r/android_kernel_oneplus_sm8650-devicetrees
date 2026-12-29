@@ -1,5 +1,9 @@
+DTC_INCLUDE += $(srctree)/../sm8650-modules/qcom/opensource/audio-kernel/include
+
 ifeq ($(CONFIG_ARCH_PINEAPPLE), y)
-dtbo-y += pineapple-audio.dtbo \
+dtbo-y += pineapple-audio.dtbo
+ifneq ($(CONFIG_OPLUS_DEVICE_DTBS), y)
+dtbo-y += \
                  pineapple-audio-cdp.dtbo \
                  pineapple-audio-wsa883x-cdp.dtbo \
                  pineapple-audio-cdp-nfc.dtbo \
@@ -11,10 +15,11 @@ dtbo-y += pineapple-audio.dtbo \
                  pineapple-audio-rcm.dtbo \
                  pineapple-audio-qrd-sku2.dtbo \
                  pineapplep-audio-hdk.dtbo
-dtbo-y += oplus/waffle-22825-audio-pineapple-overlay.dtbo
-dtbo-y += oplus/corvette-23814-audio-pineapple-overlay.dtbo
-dtbo-y += oplus/caihong-23926-audio-pineapple-overlay.dtbo
-dtbo-y += oplus/giulia-23851-audio-pineapple-overlay.dtbo
+endif
+dtbo-$(CONFIG_WAFFLE_DTB) += oplus/waffle-22825-audio-pineapple-overlay.dtbo
+dtbo-$(CONFIG_CORVETTE_DTB) += oplus/corvette-23814-audio-pineapple-overlay.dtbo
+dtbo-$(CONFIG_CAIHONG_DTB) += oplus/caihong-23926-audio-pineapple-overlay.dtbo
+dtbo-$(CONFIG_GIULIA_DTB) += oplus/giulia-23851-audio-pineapple-overlay.dtbo
 endif
 
 ifeq ($(CONFIG_ARCH_SUN), y)
