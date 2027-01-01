@@ -1,6 +1,6 @@
 DTC_INCLUDE += $(srctree)/../sm8650-modules/qcom/opensource/camera-kernel
 
-include $(srctree)/$(src)/config/pineapple.mk
+include $(src)/config/pineapple.mk
 
 always-y	:= $(dtbo-y) $(dtb-y)
 subdir-y	:= $(dts-dirs)

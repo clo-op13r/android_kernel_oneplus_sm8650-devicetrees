@@ -23,7 +23,7 @@ OPLUS_PINEAPPLE_BOARDS += giulia-23851-pineapple-overlay-T0.dtbo \
                           giulia-23867-pineapple-overlay.dtbo
 endif
 
-dtb-y += $(OPLUS_PINEAPPLE_BOARDS) $(PINEAPPLE_BASE_DTB) $(PINEAPPLE_APQ_BASE_DTB)
+dtb-y += $(OPLUS_PINEAPPLE_BOARDS)
 
 always-y	:= $(dtb-y)
 subdir-y	:= $(dts-dirs)
